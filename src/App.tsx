@@ -1,23 +1,29 @@
-import { Categories } from "./components/Categories";
-import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { Gallery } from "./components/Gallery";
 
 
-function App() {
-  
+import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { routeTree } from './router-tree-gen'
 
-  return (
-    <>
-   <Header />
-   <main className="py-10">
-    <Hero />
-    <Categories />
-    <Gallery />
-    
-    </main>
-    </>
-  )
+// Cria o roteador usando a árvore de rotas gerada automaticamente pelo TanStack.
+const router = createRouter({
+  routeTree,
+})
+
+// Registra o tipo do roteador para o TanStack tipar os caminhos e a navegação.
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
 }
 
-export default App
+
+
+  function App() {
+    return (
+      <RouterProvider router={router}/>
+    )
+  }
+
+
+    
+
+  export default App

@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './pages/__root'
 import { Route as AppLayoutRouteImport } from './pages/_app/layout'
 import { Route as AppIndexRouteImport } from './pages/_app/index'
-import { Route as AuthSignRouteImport } from './pages/_auth/sign'
+import { Route as AuthSignInRouteImport } from './pages/_auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './pages/_auth/sign-up'
 import { Route as AppProductsIndexRouteImport } from './pages/_app/products/index'
 
@@ -24,9 +24,9 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppLayoutRoute,
 } as any)
-const AuthSignRoute = AuthSignRouteImport.update({
-  id: '/_auth/sign',
-  path: '/sign',
+const AuthSignInRoute = AuthSignInRouteImport.update({
+  id: '/_auth/sign-in',
+  path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthSignUpRoute = AuthSignUpRouteImport.update({
@@ -42,12 +42,12 @@ const AppProductsIndexRoute = AppProductsIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
-  '/sign': typeof AuthSignRoute
+  '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/products/': typeof AppProductsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/sign': typeof AuthSignRoute
+  '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/': typeof AppIndexRoute
   '/products': typeof AppProductsIndexRoute
@@ -55,20 +55,20 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppLayoutRouteWithChildren
-  '/_auth/sign': typeof AuthSignRoute
+  '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
   '/_app/': typeof AppIndexRoute
   '/_app/products/': typeof AppProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign' | '/sign-up' | '/products/'
+  fullPaths: '/' | '/sign-in' | '/sign-up' | '/products/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/sign' | '/sign-up' | '/' | '/products'
+  to: '/sign-in' | '/sign-up' | '/' | '/products'
   id:
     | '__root__'
     | '/_app'
-    | '/_auth/sign'
+    | '/_auth/sign-in'
     | '/_auth/sign-up'
     | '/_app/'
     | '/_app/products/'
@@ -76,7 +76,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AppLayoutRoute: typeof AppLayoutRouteWithChildren
-  AuthSignRoute: typeof AuthSignRoute
+  AuthSignInRoute: typeof AuthSignInRoute
   AuthSignUpRoute: typeof AuthSignUpRoute
 }
 
@@ -96,11 +96,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppLayoutRoute
     }
-    '/_auth/sign': {
-      id: '/_auth/sign'
-      path: '/sign'
-      fullPath: '/sign'
-      preLoaderRoute: typeof AuthSignRouteImport
+    '/_auth/sign-in': {
+      id: '/_auth/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/sign-up': {
@@ -136,7 +136,7 @@ const AppLayoutRouteWithChildren = AppLayoutRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   AppLayoutRoute: AppLayoutRouteWithChildren,
-  AuthSignRoute: AuthSignRoute,
+  AuthSignInRoute: AuthSignInRoute,
   AuthSignUpRoute: AuthSignUpRoute,
 }
 export const routeTree = rootRouteImport

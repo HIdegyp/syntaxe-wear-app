@@ -1,5 +1,5 @@
 import { ProductsList } from '@/components/ProductsList'
-import { products } from '@/mocks/producrs'
+import { products } from '@/mocks/products'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/products/')({

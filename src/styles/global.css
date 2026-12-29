@@ -52,6 +52,8 @@
 body{
    font-family: var(--font-display);
    color:#ffff;
+   background-color: var(--color-surface);
+   
 }
 
 .scrollbar-hide::-webkit-scrollbar {

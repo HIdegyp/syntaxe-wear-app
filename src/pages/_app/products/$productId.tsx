@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { products } from '@/mocks/products'
 import { formatCurrency } from '@/helpers/format-currency'
+import { CartContext } from '@/components/contexts/Cartcontext'
+import { useContext } from 'react'
 
 export const Route = createFileRoute('/_app/products/$productId')({
   component: RouteComponent,
@@ -9,7 +11,7 @@ export const Route = createFileRoute('/_app/products/$productId')({
 
 
 function RouteComponent() {
-
+ const {addToCart} = useContext(CartContext)
   const { productId } = Route.useParams()
 
   const filteredProduct = products.find(product => product.id === Number(productId))
@@ -18,6 +20,8 @@ function RouteComponent() {
   const discuntPrice = originalPrice * 0.9;
 
   const inInstallmentsPrice = originalPrice / 8;
+
+  if(!filteredProduct) return;
 
   return (
     <section className='container mb-10 pt-44 md:px-10 mb-10'>
@@ -64,7 +68,8 @@ function RouteComponent() {
                 calcular
               </button>
             </form>
-                <button className="bg-black w-full text-white py-3 px-6 rounded-md cursor-pointer mt-5 hover:bg-gray-800" >
+
+                <button className="bg-black w-full text-white py-3 px-6 rounded-md cursor-pointer mt-5 hover:bg-gray-800" onClick={() => addToCart(filteredProduct)}>
                   Adicionar ao carrinho
                 </button>
           </div>

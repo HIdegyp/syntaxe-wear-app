@@ -1,7 +1,6 @@
-
-
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from './router-tree-gen'
+import { CartProvider } from './components/contexts/CartProvider'
 
 // Cria o roteador usando a árvore de rotas gerada automaticamente pelo TanStack.
 const router = createRouter({
@@ -19,8 +18,9 @@ declare module '@tanstack/react-router' {
 
   function App() {
     return (
+      <CartProvider>
       <RouterProvider router={router}/>
-    )
+      </CartProvider>)
   }
 
 

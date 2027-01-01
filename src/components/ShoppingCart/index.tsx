@@ -1,23 +1,17 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import IconCart from '../../assets/images/icon-cart.png';
-import MensTreeDasher from '../../assets/images/tree-dasher-2-natural-black-boyal-blue.webp';
-import MensTreeRunnerNz from '../../assets/images/tree-runner-nz-weathered-brown.webp';
-import MensWoolCruiser from '../../assets/images/wool-cruiser-burgundy.webp';
-import MensWoolCruiserSlipOn from '../../assets/images/wool-cruiser-slip-on-dark-grey.webp';
-import MensWoolCruiserWaterproof from '../../assets/images/wool-cruiser-waterproof-natural-black.webp';
 import { formatCurrency } from '@/helpers/format-currency';
+import { CartContext } from '../contexts/Cartcontext';
 
-const productsInCart = [
-    { id: 1, name: 'Tênis Urbano', price: 249.9, quantity: 1, image: MensTreeDasher },
-    { id: 2, name: 'Tênis Casual', price: 189.9, quantity: 1, image: MensTreeRunnerNz },
-    { id: 3, name: 'Bota Adventure', price: 329.9, quantity: 1, image: MensWoolCruiser },
-    { id: 4, name: 'Tênis Esportivo', price: 279.9, quantity: 1, image: MensWoolCruiserSlipOn },
-    { id: 5, name: 'Tênis Aquático', price: 399.9, quantity: 1, image: MensWoolCruiserWaterproof },
-];
+
+
 
 export const ShoppingCart = () => {
     const [cartIsOpen, setCartIsOpen] = useState<boolean>(false);
+    const { cart, removeItem } = useContext(CartContext);
+    const { increment, decrement } = useContext(CartContext);
 
+    console.log("item no carrinho:",cart);
     return (
         <>
             <button className="cursor-pointer" onClick={() => setCartIsOpen(!cartIsOpen)}>
@@ -31,7 +25,7 @@ export const ShoppingCart = () => {
 
                     <header className="flex  items-center justify-between px-5">
                         <p className="text-2xl">
-                            ({productsInCart.length})
+                            ({cart.length})
                             Carrinho
                         </p>
                         <button className="text-xl cursor-pointer" onClick={() => setCartIsOpen(!cartIsOpen)}>
@@ -40,9 +34,11 @@ export const ShoppingCart = () => {
                     </header>
 
                     <ul className="px-4 py-4 overflow-y-auto scrollbar-hide::-webkit-scrollbar h-[cal(100%_-_140px)] flex flex-col gap-4">
-                        {productsInCart.map(product => (
+                        {cart.map(product => (
                             <li key={product.id} className="flex flex-col gap-1 px-6 ">
-                                <button className="self-end text-xl cursor-pointer">X</button>
+                                <button className="self-end text-xl cursor-pointer" onClick={() => removeItem(product.id)}>
+                                    X
+                                </button>
 
                                 <div className="flex gap-4">
                                     <img src={product.image} alt={product.name} className="w-16 h-16" />
@@ -61,9 +57,9 @@ export const ShoppingCart = () => {
                                     </p>
 
                                     <div className="border flex gap-6 py-1 px-3">
-                                        <button className="cursor-pointer">-</button>
+                                        <button className="cursor-pointer" onClick={() => decrement(product)}>-</button>
                                         <p>{product.quantity}</p>
-                                        <button className="cursor-pointer">+</button>
+                                        <button className="cursor-pointer" onClick={() => increment(product)}>+</button>
                                     </div>
                                 </div>
                             </li>

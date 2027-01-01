@@ -31,7 +31,7 @@
     font-family: "Ubuntu";
     font-style: normal;
     font-weight: 500;
-    src: url("/fonts-2/ubuntu-medium-500.woff2") format("woff2");
+    src: url("../assets/fonts-2/ubuntu-medium-500.woff2") format("woff2");
     font-display: swap;
 }
 
@@ -40,7 +40,7 @@
     font-family: "Ubuntu";
     font-style: normal;
     font-weight: 400;
-    src: url("/fonts-2/ubuntu-regular-400.woff2") format("woff2");
+    src: url("../assets/fonts-2/ubuntu-regular-400.woff2") format("woff2");
     font-display: swap;
 }
 @utility container {

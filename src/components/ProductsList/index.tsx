@@ -12,6 +12,7 @@ export const ProductsList = ({ products }: ProductsListProps) => {
             {products.map((product) => (
                <CardProducts key={product.id} product={product} />
             ))}
+          
         </section>
     );
 };
